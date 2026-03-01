@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Süper Sosyal</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; }
+        nav { background: #fff; padding: 15px; text-align: center; border-bottom: 1px solid #ddd; position: sticky; top: 0; z-index: 10; }
+        .container { max-width: 500px; margin: 20px auto; padding: 0 10px; }
+        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .user-tag { font-weight: bold; color: #1877f2; margin-bottom: 8px; display: block; }
+        textarea { width: 100%; border: 1px solid #ddd; border-radius: 8px; padding: 10px; height: 80px; resize: none; outline: none; }
+        .actions { display: flex; gap: 8px; margin-top: 10px; }
+        button { flex: 1; padding: 10px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; color: white; }
+        .btn-post { background: #1877f2; }
+        .btn-clear { background: #65676b; }
+        .btn-logout { background: #fa3e3e; }
+        .post { background: white; padding: 15px; border-radius: 10px; margin-bottom: 10px; border: 1px solid #ddd; }
+        .post-header { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
+        .post-user { font-weight: bold; }
+        #login-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.9); display: flex; align-items: center; justify-content: center; z-index: 100; }
+        .login-box { background: white; padding: 30px; border-radius: 10px; text-align: center; width: 300px; }
+        input { width: 100%; padding: 10px; margin: 15px 0; border: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+
+    <div id="login-overlay">
+        <div class="login-box">
+            <h2>Hoş Geldin</h2>
+            <input type="text" id="user-input" placeholder="Kullanıcı adın...">
+            <button class="btn-post" style="width:100%" onclick="setUser()">Giriş Yap</button>
+        </div>
+    </div>
+
+    <nav><h2>🚀 Süper Sosyal</h2></nav>
+
+    <div class="container">
+        <div class="card">
+            <span class="user-tag" id="display-username">@misafir</span>
+            <textarea id="post-input" placeholder="Neler oluyor?"></textarea>
+            <div class="actions">
+                <button class="btn-clear" onclick="clearLocalFeed()">Temizle</button>
+                <button class="btn-logout" onclick="logout()">Çıkış</button>
+                <button class="btn-post" onclick="sendPost()">Paylaş</button>
+            </div>
+        </div>
+        <div id="feed"></div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
